@@ -9,6 +9,7 @@
 ---
 
 ## 1. Infraestructura Backend, seguridad y despliegue
+
 ### 1.1. Arquitectura de contenedores
 ### 1.2. Configuración de prefijo de tablas
 ### 1.3. Ajuste de directivas PHP
