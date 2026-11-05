@@ -81,3 +81,65 @@ El Compose monta además dos archivos del proyecto dentro del contenedor de Word
 
 - `uploads.ini` se monta en `/usr/local/etc/php/conf.d/uploads.ini` para aplicar los límites de PHP.
 - `vhost.conf` se monta en `/etc/apache2/sites-enabled/000-default.conf` para aplicar la configuración de Apache.
+
+### 1.5. Inicialización de WordPress y prefijo de tablas
+
+Las variables `WORDPRESS_DB_HOST`, `WORDPRESS_DB_USER`, `WORDPRESS_DB_PASSWORD` y `WORDPRESS_DB_NAME` permiten que la imagen oficial genere `wp-config.php` automáticamente durante la primera puesta en marcha. El valor:
+
+```yaml
+WORDPRESS_TABLE_PREFIX: iaw_
+```
+
+hace que las tablas se creen con el prefijo `iaw_` en lugar del prefijo predeterminado `wp_`. Este ajuste se comprueba desde phpMyAdmin, donde deben aparecer tablas como `iaw_options`, `iaw_posts` e `iaw_users`.
+
+El dominio local también se añade mediante:
+
+```yaml
+extra_hosts:
+  - "brasayraiz.bistro:host-gateway"
+```
+
+Además, `WP_HOME` y `WP_SITEURL` se fijan en `WORDPRESS_CONFIG_EXTRA` para evitar que WordPress genere enlaces con una URL distinta a la del proyecto.
+
+### 1.6. Límites de PHP para las subidas
+
+El archivo [uploads.ini](./infraestructura_docker/wpbrasa/uploads.ini) se monta en el directorio de configuración de PHP. Su contenido aumenta el límite de subida para poder probar la optimización de imágenes con Smush:
+
+```ini
+file_uploads = On
+memory_limit = 256M
+upload_max_filesize = 64M
+post_max_size = 64M
+max_execution_time = 300
+```
+
+`upload_max_filesize` limita el tamaño de cada archivo y `post_max_size` limita el tamaño total de la petición. Por eso ambos valores se establecen en `64M`; cambiar solo el primero no sería suficiente para aceptar una subida grande.
+
+### 1.7. Protección del directorio de subidas
+
+El archivo [vhost.conf](./infraestructura_docker/wpbrasa/vhost.conf) se monta como configuración principal de Apache. Su regla más importante bloquea la ejecución de scripts dentro de `wp-content/uploads`:
+
+```apache
+<Directory "/var/www/html/wp-content/uploads">
+    <FilesMatch "(?i)\.(php|phtml|php[0-9]|phar)$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+```
+
+De esta forma, un archivo PHP subido como contenido multimedia no se puede ejecutar desde Apache. La medida complementa la revisión de la imagen de PHP y mitiga el riesgo de una carga maliciosa conocida como `php2shell`.
+
+### 1.8. Comprobaciones del despliegue
+
+Después de levantar el entorno se pueden verificar los puntos principales con:
+
+```bash
+docker compose ps
+docker compose config
+curl -I http://brasayraiz.bistro:8082
+curl -I http://localhost:8083
+```
+
+La primera orden confirma el estado de los contenedores y `docker compose config` valida que las variables y la sintaxis del Compose se hayan resuelto correctamente. Las dos peticiones HTTP comprueban que Apache/WordPress y phpMyAdmin responden en sus respectivos puertos.
+
+El servicio WordPress usa `restart: always`, igual que MariaDB y phpMyAdmin, para que Docker intente reiniciar los contenedores si se detienen inesperadamente.
