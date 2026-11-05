@@ -31,19 +31,6 @@ docker compose up -d
 docker compose ps
 ```
 
-El comando `up -d` crea la red, los volúmenes y los tres contenedores en segundo plano. `docker compose ps` permite comprobar que los servicios están activos. Para detenerlos sin borrar los datos se utiliza:
-
-```bash
-docker compose down
-```
-
-Para consultar los mensajes de arranque o diagnosticar un problema:
-
-```bash
-docker compose logs -f pr3_wordpress
-docker compose logs -f pr3_bd_wp
-```
-
 El archivo Compose utiliza variables como `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_ROOT_PASSWORD` y `PROYECTO_ID`. Deben estar definidas en el entorno o en un archivo `.env` local; las contraseñas no deben publicarse en el repositorio.
 
 ### 1.3. Configuración de los servicios
@@ -57,8 +44,6 @@ La variable `WORDPRESS_CONFIG_EXTRA` fija `WP_HOME` y `WP_SITEURL` con el domini
 #### MariaDB
 
 El servicio `pr3_bd_wp` usa `mariadb:11.4`. Las variables `MYSQL_DATABASE`, `MYSQL_USER` y `MYSQL_PASSWORD` crean la base de datos y el usuario de la aplicación durante la primera inicialización. `MYSQL_ROOT_PASSWORD` establece la contraseña de administración de MariaDB.
-
-No es necesario publicar el puerto `3306`, porque solo los servicios que están en `wp_network` necesitan acceder a la base de datos. Esto reduce la superficie expuesta al equipo anfitrión.
 
 #### phpMyAdmin
 
@@ -75,12 +60,10 @@ Se declaran dos volúmenes con nombre:
 | `wp_content` | `/var/www/html/wp-content` | Conserva plugins, temas y archivos subidos por WordPress. |
 | `bd_datos` | `/var/lib/mysql` | Conserva las tablas y los datos de MariaDB. |
 
-Estos volúmenes son independientes del ciclo de vida de los contenedores. Por eso `docker compose down` elimina los contenedores, pero permite conservar la instalación y la base de datos para el siguiente `up`. Para borrar también los datos habría que indicarlo explícitamente con `docker compose down -v`.
-
 El Compose monta además dos archivos del proyecto dentro del contenedor de WordPress:
 
-- `uploads.ini` se monta en `/usr/local/etc/php/conf.d/uploads.ini` para aplicar los límites de PHP.
-- `vhost.conf` se monta en `/etc/apache2/sites-enabled/000-default.conf` para aplicar la configuración de Apache.
+- `./infraestructura_docker/wpbrasa/uploads.ini` se monta en `/usr/local/etc/php/conf.d/uploads.ini` para aplicar los límites de PHP.
+- `./infraestructura_docker/wpbrasa/vhost.conf` se monta en `/etc/apache2/sites-enabled/000-default.conf` para aplicar la configuración de Apache.
 
 ### 1.5. Inicialización de WordPress y prefijo de tablas
 
@@ -115,9 +98,38 @@ max_execution_time = 300
 
 `upload_max_filesize` limita el tamaño de cada archivo y `post_max_size` limita el tamaño total de la petición. Por eso ambos valores se establecen en `64M`; cambiar solo el primero no sería suficiente para aceptar una subida grande.
 
-### 1.7. Protección del directorio de subidas
+### 1.7. Seguridad contra vulnerabilidad `php2shell`
 
-El archivo [vhost.conf](./infraestructura_docker/wpbrasa/vhost.conf) se monta como configuración principal de Apache. Su regla más importante bloquea la ejecución de scripts dentro de `wp-content/uploads`:
+#### Actualización de la imagen wordpress
+
+La reciente vulnerabilidad de php exige que se utilizen imágenes con php actualizado para mitigar esta vulnerabilidad.
+La forma más sencilla es volver a descargar la imagen de wordpress desde docker hub. En este caso se ha utilizado la imagen [wordpress:php8.5-apache](./infraestructura_docker/wpbrasa/docker-compose.yml#4), ya que si se especificaba una versión de wordpress no se actualizaba la imagen php.
+
+Se puede comprobar la versión de php del contenedor con los siguientes comandos:
+```bash
+docker ps
+docker exec 'nombre del contenedor' php -v
+```
+[imagen]
+Para utilizar la última version de la imagen, habría que descargar la última imagen y recrear el contenedor de wordpress.
+```bash
+docker compose pull
+docker compose up -d --force-recreate pr3_wordpress
+docker exec wpBrasa_y_raiz php -v
+```
+[imagen]
+
+De esta forma se puede mitigar la vulnerabilidad de `php2shell`, aunque se puede mejorar la seguridad contra esta amenaza desactivando la ejecución de scripts dentro de las subidas multimedia de wordpress.
+
+#### Configuración del archivo vhost.conf
+El archivo [vhost.conf](./infraestructura_docker/wpbrasa/vhost.conf) se monta como configuración principal de Apache.
+[Este archivo](./infraestructura_docker/wpbrasa/vhost.conf#1-5) permite cambiar el nombre con el que se accede a la web para no tener que utilizar localhost.
+```apache
+    ServerName brasayraiz.bistro
+    DocumentRoot /var/www/html
+```
+
+Además, también permite bloquear la ejecución de scripts en la subida de archivos a wordpress dentro de `wp-content/uploads`:
 
 ```apache
 <Directory "/var/www/html/wp-content/uploads">
@@ -127,19 +139,72 @@ El archivo [vhost.conf](./infraestructura_docker/wpbrasa/vhost.conf) se monta co
 </Directory>
 ```
 
-De esta forma, un archivo PHP subido como contenido multimedia no se puede ejecutar desde Apache. La medida complementa la revisión de la imagen de PHP y mitiga el riesgo de una carga maliciosa conocida como `php2shell`.
+De esta forma, un archivo PHP subido como contenido multimedia no se puede ejecutar desde Apache. La medida complementa la revisión de la imagen de PHP y mitiga el riesgo de una la carga maliciosa `php2shell`.
 
-### 1.8. Comprobaciones del despliegue
+---
 
-Después de levantar el entorno se pueden verificar los puntos principales con:
+## 2. Configuración inicial de WordPress
 
-```bash
-docker compose ps
-docker compose config
-curl -I http://brasayraiz.bistro:8082
-curl -I http://localhost:8083
-```
+Una vez disponibles los contenedores, la configuración funcional del sitio se realiza desde `/wp-admin` con la cuenta de administración. Esta sección describe los ajustes realizados en el backend; la presentación visual final se documentará aparte.
 
-La primera orden confirma el estado de los contenedores y `docker compose config` valida que las variables y la sintaxis del Compose se hayan resuelto correctamente. Las dos peticiones HTTP comprueban que Apache/WordPress y phpMyAdmin responden en sus respectivos puertos.
+### 2.1. Identidad y tema
 
-El servicio WordPress usa `restart: always`, igual que MariaDB y phpMyAdmin, para que Docker intente reiniciar los contenedores si se detienen inesperadamente.
+- **Tema instalado:** Astra.
+- **Título del sitio:** `Brasa & Raíz | Restaurante Gourmet`.
+- **Descripción corta:** `Cocina de autor, producto local y maridaje selecto`.
+- **Logotipo e icono del sitio:** emblema circular personalizado sin fondo.
+
+La identidad se configura desde **Apariencia > Personalizar** y **Ajustes > Generales**. La selección de colores, tipografías, cabecera y composición visual queda fuera de esta memoria de configuración y se recogerá en el apartado específico de frontend.
+
+## 3. Usuarios, roles y permisos
+
+Se crearon cuatro cuentas y se comprobó el acceso de cada una iniciando sesión por separado en `/wp-admin`:
+
+| Usuario | Rol | Permisos comprobados |
+| --- | --- | --- |
+| `admin_joel` | Administrador | Gestiona apariencia, plugins, usuarios, herramientas y copias de seguridad. |
+| `chef_joel` | Autor | Crea, edita y publica sus propias recetas y entradas. |
+| `recepcion_joel` | Colaborador | Redacta borradores y consulta reservas, pero no puede publicar. |
+| `cliente_joel` | Suscriptor | Lee el sitio público y edita únicamente su perfil. |
+
+La asignación se realiza desde **Usuarios > Añadir nuevo** y el rol determina las capacidades disponibles en el panel. La verificación se hizo comprobando que cada cuenta solo mostrase las opciones correspondientes a sus permisos.
+
+## 4. Estructura de contenidos
+
+### 4.1. Categorías y etiquetas
+
+Las entradas se organizaron con las siguientes taxonomías:
+
+- **Categorías:** `Promociones`, `Eventos` y `Novedad`.
+- **Etiquetas:** `vino`, `menú`, `degustación`, `ofertas` y `singluten`.
+
+Estas taxonomías se gestionan desde **Entradas > Categorías** y **Entradas > Etiquetas** y permiten clasificar las noticias sin duplicar contenido.
+
+### 4.2. Páginas y menú principal
+
+Se crearon las páginas que forman la estructura funcional del sitio y se incorporaron al menú principal:
+
+1. **Inicio**, con la información de entrada y accesos a las funciones principales.
+2. **Carta**, destinada a los platos y la encuesta.
+3. **Reservas**, con la información y el formulario de reserva.
+4. **Noticias**, como página de entradas.
+5. **Contacto**, con los datos y el formulario de consulta.
+6. **Sobre nosotros**, como página adicional.
+
+La asignación se realiza desde **Apariencia > Menús**, seleccionando el menú como ubicación principal. La maquetación visual de estas páginas se documentará en la parte de frontend.
+
+### 4.3. Entradas y custom post type `Platos`
+
+Se publicaron tres entradas de noticias con sus categorías y etiquetas:
+
+1. *Estrenamos nuestro Risotto Cremoso de Boletus y Trufa Negra* — `Novedad`; `menú`, `singluten`.
+2. *Semana Gastronómica: 20% de descuento en experiencia de mediodía* — `Promociones`; `ofertas`, `menú`, `degustación`.
+3. *Cena de Cata Privada: Grandes Reservas de Ribera y Rioja* — `Eventos`; `vino`, `degustación`.
+
+Con **Custom Post Type UI** se registró el tipo de contenido personalizado `Platos`, con slug `platos` y soporte para **Título**, **Editor**, **Extracto** e **Imagen destacada**. Se publicaron:
+
+- *Vieiras a la brasa con parmentier de coliflor trufada* — 22 €.
+- *Solomillo de vaca madurada con reducción de vino tinto* — 28 €.
+- *Texturas de chocolate 70% con AOVE y sal Maldon* — 9 €.
+
+El CPT permite gestionar los platos de forma independiente de las entradas del blog y mantener sus campos en el panel de administración.
