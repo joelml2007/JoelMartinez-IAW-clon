@@ -45,3 +45,39 @@ docker compose logs -f pr3_bd_wp
 ```
 
 El archivo Compose utiliza variables como `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_ROOT_PASSWORD` y `PROYECTO_ID`. Deben estar definidas en el entorno o en un archivo `.env` local; las contraseñas no deben publicarse en el repositorio.
+
+### 1.3. Configuración de los servicios
+
+#### WordPress y Apache
+
+El servicio `pr3_wordpress` parte de la imagen `wordpress:php8.5-apache`. La correspondencia de puertos `"8082:80"` significa que las peticiones que llegan al puerto `8082` del equipo se redirigen al puerto HTTP `80` del contenedor. `container_name` construye un nombre reconocible a partir de `PROYECTO_ID`.
+
+La variable `WORDPRESS_CONFIG_EXTRA` fija `WP_HOME` y `WP_SITEURL` con el dominio local del proyecto. Así, WordPress genera los enlaces internos con la misma dirección desde la que se visita el sitio.
+
+#### MariaDB
+
+El servicio `pr3_bd_wp` usa `mariadb:11.4`. Las variables `MYSQL_DATABASE`, `MYSQL_USER` y `MYSQL_PASSWORD` crean la base de datos y el usuario de la aplicación durante la primera inicialización. `MYSQL_ROOT_PASSWORD` establece la contraseña de administración de MariaDB.
+
+No es necesario publicar el puerto `3306`, porque solo los servicios que están en `wp_network` necesitan acceder a la base de datos. Esto reduce la superficie expuesta al equipo anfitrión.
+
+#### phpMyAdmin
+
+El servicio `pr3_phpmyadmin` utiliza `phpmyadmin:5.2-apache`, publica el puerto `8083` y recibe `PMA_HOST: pr3_bd_wp`. Para administrar la base de datos se accede a [http://localhost:8083](http://localhost:8083) e introducen las credenciales definidas para `DB_USER` y `DB_PASSWORD`.
+
+### 1.4. Red y persistencia
+
+Todos los servicios declaran la red `wp_network` con controlador `bridge`. Dentro de esta red, Compose resuelve automáticamente los nombres de servicio y permite que WordPress y phpMyAdmin localicen MariaDB mediante `pr3_bd_wp`.
+
+Se declaran dos volúmenes con nombre:
+
+| Volumen | Montaje | Finalidad |
+| --- | --- | --- |
+| `wp_content` | `/var/www/html/wp-content` | Conserva plugins, temas y archivos subidos por WordPress. |
+| `bd_datos` | `/var/lib/mysql` | Conserva las tablas y los datos de MariaDB. |
+
+Estos volúmenes son independientes del ciclo de vida de los contenedores. Por eso `docker compose down` elimina los contenedores, pero permite conservar la instalación y la base de datos para el siguiente `up`. Para borrar también los datos habría que indicarlo explícitamente con `docker compose down -v`.
+
+El Compose monta además dos archivos del proyecto dentro del contenedor de WordPress:
+
+- `uploads.ini` se monta en `/usr/local/etc/php/conf.d/uploads.ini` para aplicar los límites de PHP.
+- `vhost.conf` se monta en `/etc/apache2/sites-enabled/000-default.conf` para aplicar la configuración de Apache.
