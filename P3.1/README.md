@@ -208,3 +208,69 @@ Con **Custom Post Type UI** se registró el tipo de contenido personalizado `Pla
 - *Texturas de chocolate 70% con AOVE y sal Maldon* — 9 €.
 
 El CPT permite gestionar los platos de forma independiente de las entradas del blog y mantener sus campos en el panel de administración.
+
+## 5. Widgets y configuración del tema
+
+### 5.1. Pie de página y barra lateral
+
+Desde **Apariencia > Widgets** se configuraron las zonas comunes del sitio:
+
+- En el pie de página se añadió el texto obligatorio `Restaurante Gourmet Joel - 2025` y el enlace al feed RSS.
+- En la barra lateral se incorporaron los widgets de **Buscador** y **Últimas entradas**.
+- También se reservaron bloques RSS para mostrar contenidos externos de gastronomía.
+
+Esta sección documenta la configuración realizada en el panel. La apariencia resultante del pie, la barra lateral y el resto de páginas se describirá en la documentación de frontend.
+
+## 6. Plugins y funcionalidades
+
+Los plugins se instalaron y activaron desde **Plugins > Añadir nuevo**. Cada uno se configuró para una función concreta del sitio:
+
+| Plugin o herramienta | Configuración realizada |
+| --- | --- |
+| **Smush** | Compresión automática de imágenes y activación de *Lazy Load*. Se comprobó la subida de archivos superiores a 2 MB después de ajustar `uploads.ini`. |
+| **GTranslate / Weglot** | Selector de idioma con traducción automática al inglés. |
+| **WP-Polls** | Encuesta «¿Cuál es tu plato favorito?» con cinco respuestas, insertada en `Carta` mediante `[poll id="1"]`. |
+| **WPForms** | Formulario de contacto con Nombre, Apellidos, Edad, Correo electrónico y Mensaje. |
+| **Five Star Restaurant Reservations** | Formulario de reservas con fecha, hora, número de comensales y datos de contacto. |
+| **Elementor** | Edición de la página `Sobre nosotros` mediante bloques y contenedores. |
+| **Custom Post Type UI** | Registro y gestión del CPT `Platos`, descrito en el apartado 4.3. |
+
+Los formularios y la encuesta se insertaron en las páginas correspondientes mediante sus bloques o shortcodes. La configuración de sus campos pertenece al backend; la presentación final se documentará aparte.
+
+## 7. Sindicación RSS
+
+### 7.1. Feed propio
+
+WordPress genera el feed nativo en [http://brasayraiz.bistro:8082/feed/](http://brasayraiz.bistro:8082/feed/). Se verificó que devuelve XML e incluye las tres entradas publicadas. El enlace se añadió al pie de página mediante el icono RSS.
+
+### 7.2. Feeds externos
+
+En **Apariencia > Widgets > Barra lateral principal** se configuraron dos bloques RSS externos, mostrando tres entradas de cada fuente:
+
+- [Velocidad Cuchara](https://www.velocidadcuchara.com/feed/).
+- [Directo al Paladar](https://feeds.weblogssl.com/directoalpaladar).
+
+## 8. Localización y página de contacto
+
+Desde el editor de la página **Contacto** se añadió un mapa de Google Maps centrado en:
+
+`C/ Dolores Ibarruri 32, 46920, Mislata (Valencia)`
+
+También se configuraron los datos de contacto y el horario del restaurante. La posición y el aspecto final del mapa se tratarán en la documentación de frontend.
+
+## 9. Copias de seguridad y exportación
+
+### 9.1. Copia con UpdraftPlus
+
+Se instaló y configuró **UpdraftPlus**, vinculándolo con Google Drive. Se generó una copia completa que incluye:
+
+- Base de datos.
+- Plugins.
+- Temas.
+- Archivos subidos.
+
+Los paquetes comprimidos se descargaron localmente para conservar una copia adicional. La restauración se comprobó sobre la instalación de WordPress en Windows de la práctica anterior.
+
+### 9.2. Exportación XML
+
+Desde **Herramientas > Exportar** se generó el archivo XML nativo de WordPress (formato WXR), incluyendo el contenido del sitio para facilitar su migración a otra instalación. El archivo XML se entrega junto con la práctica.
