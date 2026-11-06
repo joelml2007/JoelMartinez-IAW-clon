@@ -153,15 +153,18 @@ Una vez disponibles los contenedores, la configuración funcional del sitio se r
 - **Título del sitio:** `Brasa & Raíz | Restaurante Gourmet`.
 - **Descripción corta:** `Cocina de autor, producto local y maridaje selecto`.
 - **Logotipo e icono del sitio:** emblema circular personalizado sin fondo.
-
+- 
+![alt text](./capturas/2.1.2.png)
+![alt text](./capturas/2.1.png)
 ### 2.2. Paleta de Colores, Tipografía y Cabecera
 - **Paleta de colores:**
   - Fondo crema suave: `#FAF8F5`
   - Texto principal gris carbón: `#1E1E1E`
   - Acentos y botones terracota: `#B85D3B`
 - **Tipografía:** *Playfair Display* para encabezados y *Lato* para cuerpo de texto.
-- **Cabecera:** Configuración mediante el maquetador de wordpress con imagen destacada optimizada (< 200 KB).
 
+- **Cabecera:** Configuración mediante el maquetador de wordpress con imagen destacada optimizada (< 200 KB).
+![alt text](./capturas/2.2.png)
 ## 3. Usuarios, roles y permisos
 
 Se crearon cuatro cuentas y se comprobó el acceso de cada una iniciando sesión por separado en `/wp-admin`:
@@ -174,6 +177,11 @@ Se crearon cuatro cuentas y se comprobó el acceso de cada una iniciando sesión
 | `cliente_joel` | Suscriptor | Lee el sitio público y edita únicamente su perfil. |
 
 La asignación se realiza desde **Usuarios > Añadir nuevo** y el rol determina las capacidades disponibles en el panel. La verificación se hizo comprobando que cada cuenta solo mostrase las opciones correspondientes a sus permisos.
+![alt text](./capturas/3.png)
+![alt text](./capturas/3.1.png)
+![alt text](./capturas/3.2.png)
+![alt text](./capturas/3.3.png)
+![alt text](./capturas/3.4.png)
 
 ## 4. Estructura de contenidos
 
@@ -182,7 +190,9 @@ La asignación se realiza desde **Usuarios > Añadir nuevo** y el rol determina 
 Las entradas se organizaron con las siguientes taxonomías:
 
 - **Categorías:** `Promociones`, `Eventos` y `Novedad`.
+![alt text](./capturas/4.1.1.png)
 - **Etiquetas:** `vino`, `menú`, `degustación`, `ofertas` y `singluten`.
+![alt text](./capturas/4.1.2.png)
 
 ### 4.2. Páginas y menú principal
 
@@ -194,6 +204,7 @@ Se crearon las páginas que forman la estructura funcional del sitio y se incorp
 4. **Noticias**, como página de entradas.
 5. **Contacto**, con los datos y el formulario de consulta.
 6. **Sobre nosotros**, como página adicional creada con elementor.
+![alt text](./capturas/4.2.png)
 
 ### 4.3. Entradas y custom post type `Platos`
 
@@ -208,12 +219,15 @@ Con **Custom Post Type UI** se registró el tipo de contenido personalizado `Pla
 - *Vieiras a la brasa con parmentier de coliflor trufada* — 22 €.
 - *Solomillo de vaca madurada con reducción de vino tinto* — 28 €.
 - *Texturas de chocolate 70% con AOVE y sal Maldon* — 9 €.
-- 
+
+![alt text](./capturas/4.3.png)
+
 ## 5. Widgets y configuración del tema
 
 ### 5.1. Pie de página y barra lateral
 
-- En el pie de página se añadió el texto obligatorio `Restaurante Gourmet Joel - 2025` y el enlace al feed RSS.
+- Se añadió un widget de pie de página con el texto `Restaurante Gourmet Joel - 2025`.
+![alt text](./capturas/5.1.png)
 - En la barra lateral se incorporaron los widgets de **Buscador** y **Últimas entradas**.
 - También se reservaron bloques RSS para mostrar contenidos externos de gastronomía.
 
@@ -230,6 +244,8 @@ Los plugins se instalaron y activaron desde **Plugins > Añadir nuevo**. Cada un
 | **Five Star Restaurant Reservations** | Formulario de reservas con fecha, hora, número de comensales y datos de contacto. |
 | **Elementor** | Edición de la página `Sobre nosotros` mediante bloques y contenedores. |
 | **Custom Post Type UI** | Registro y gestión del CPT `Platos`, descrito en el apartado 4.3. |
+
+![alt text](./capturas/6.png)
 
 ## 7. Sindicación RSS
 
@@ -262,8 +278,8 @@ Se instaló y configuró **UpdraftPlus**, vinculándolo con Google Drive. Se gen
 - Plugins.
 - Temas.
 - Archivos subidos.
-
-
+- 
+![alt text](./capturas/9.png)
 ### 9.2. Exportación XML
 
-Desde **Herramientas > Exportar** se generó el archivo XML nativo de WordPress (formato WXR), incluyendo el contenido del sitio para facilitar su migración a otra instalación. El archivo XML se entrega junto con la práctica.
+Desde **Herramientas > Exportar** se generó el [archivo XML](./copias_seguridad/brasaamprazbistrgourmet.WordPress.2026-11-06.xml) nativo de WordPress, incluyendo las entradas del sitio para facilitar su migración a otra instalación. El archivo XML se entrega junto con la práctica.
