@@ -154,7 +154,13 @@ Una vez disponibles los contenedores, la configuración funcional del sitio se r
 - **Descripción corta:** `Cocina de autor, producto local y maridaje selecto`.
 - **Logotipo e icono del sitio:** emblema circular personalizado sin fondo.
 
-La identidad se configura desde **Apariencia > Personalizar** y **Ajustes > Generales**. La selección de colores, tipografías, cabecera y composición visual queda fuera de esta memoria de configuración y se recogerá en el apartado específico de frontend.
+### 2.2. Paleta de Colores, Tipografía y Cabecera
+- **Paleta de colores:**
+  - Fondo crema suave: `#FAF8F5`
+  - Texto principal gris carbón: `#1E1E1E`
+  - Acentos y botones terracota: `#B85D3B`
+- **Tipografía:** *Playfair Display* para encabezados y *Lato* para cuerpo de texto.
+- **Cabecera:** Configuración mediante el maquetador de wordpress con imagen destacada optimizada (< 200 KB).
 
 ## 3. Usuarios, roles y permisos
 
@@ -178,8 +184,6 @@ Las entradas se organizaron con las siguientes taxonomías:
 - **Categorías:** `Promociones`, `Eventos` y `Novedad`.
 - **Etiquetas:** `vino`, `menú`, `degustación`, `ofertas` y `singluten`.
 
-Estas taxonomías se gestionan desde **Entradas > Categorías** y **Entradas > Etiquetas** y permiten clasificar las noticias sin duplicar contenido.
-
 ### 4.2. Páginas y menú principal
 
 Se crearon las páginas que forman la estructura funcional del sitio y se incorporaron al menú principal:
@@ -189,9 +193,7 @@ Se crearon las páginas que forman la estructura funcional del sitio y se incorp
 3. **Reservas**, con la información y el formulario de reserva.
 4. **Noticias**, como página de entradas.
 5. **Contacto**, con los datos y el formulario de consulta.
-6. **Sobre nosotros**, como página adicional.
-
-La asignación se realiza desde **Apariencia > Menús**, seleccionando el menú como ubicación principal. La maquetación visual de estas páginas se documentará en la parte de frontend.
+6. **Sobre nosotros**, como página adicional creada con elementor.
 
 ### 4.3. Entradas y custom post type `Platos`
 
@@ -206,20 +208,14 @@ Con **Custom Post Type UI** se registró el tipo de contenido personalizado `Pla
 - *Vieiras a la brasa con parmentier de coliflor trufada* — 22 €.
 - *Solomillo de vaca madurada con reducción de vino tinto* — 28 €.
 - *Texturas de chocolate 70% con AOVE y sal Maldon* — 9 €.
-
-El CPT permite gestionar los platos de forma independiente de las entradas del blog y mantener sus campos en el panel de administración.
-
+- 
 ## 5. Widgets y configuración del tema
 
 ### 5.1. Pie de página y barra lateral
 
-Desde **Apariencia > Widgets** se configuraron las zonas comunes del sitio:
-
 - En el pie de página se añadió el texto obligatorio `Restaurante Gourmet Joel - 2025` y el enlace al feed RSS.
 - En la barra lateral se incorporaron los widgets de **Buscador** y **Últimas entradas**.
 - También se reservaron bloques RSS para mostrar contenidos externos de gastronomía.
-
-Esta sección documenta la configuración realizada en el panel. La apariencia resultante del pie, la barra lateral y el resto de páginas se describirá en la documentación de frontend.
 
 ## 6. Plugins y funcionalidades
 
@@ -234,8 +230,6 @@ Los plugins se instalaron y activaron desde **Plugins > Añadir nuevo**. Cada un
 | **Five Star Restaurant Reservations** | Formulario de reservas con fecha, hora, número de comensales y datos de contacto. |
 | **Elementor** | Edición de la página `Sobre nosotros` mediante bloques y contenedores. |
 | **Custom Post Type UI** | Registro y gestión del CPT `Platos`, descrito en el apartado 4.3. |
-
-Los formularios y la encuesta se insertaron en las páginas correspondientes mediante sus bloques o shortcodes. La configuración de sus campos pertenece al backend; la presentación final se documentará aparte.
 
 ## 7. Sindicación RSS
 
@@ -269,7 +263,6 @@ Se instaló y configuró **UpdraftPlus**, vinculándolo con Google Drive. Se gen
 - Temas.
 - Archivos subidos.
 
-Los paquetes comprimidos se descargaron localmente para conservar una copia adicional. La restauración se comprobó sobre la instalación de WordPress en Windows de la práctica anterior.
 
 ### 9.2. Exportación XML
 
