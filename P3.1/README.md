@@ -6,6 +6,35 @@
 - **Dominio local:** `[http://brasayraiz.bistro:8082](http://brasayraiz.bistro:8082)`
 
 ---
+# Índice
+
+- [1. Infraestructura backend y despliegue con Docker Compose](#1-infraestructura-backend-y-despliegue-con-docker-compose)
+  - [1.1. Arquitectura de la solución](#11-arquitectura-de-la-solución)
+  - [1.2. Puesta en marcha](#12-puesta-en-marcha)
+  - [1.3. Configuración de los servicios](#13-configuración-de-los-servicios)
+  - [1.4. Red y persistencia](#14-red-y-persistencia)
+  - [1.5. Inicialización de WordPress y prefijo de tablas](#15-inicialización-de-wordpress-y-prefijo-de-tablas)
+  - [1.6. Límites de PHP para las subidas](#16-límites-de-php-para-las-subidas)
+  - [1.7. Seguridad frente a `php2shell`](#17-seguridad-frente-a-php2shell)
+- [2. Configuración inicial de WordPress](#2-configuración-inicial-de-wordpress)
+  - [2.1. Identidad y tema](#21-identidad-y-tema)
+  - [2.2. Paleta de colores, tipografía y cabecera](#22-paleta-de-colores-tipografía-y-cabecera)
+- [3. Usuarios, roles y permisos](#3-usuarios-roles-y-permisos)
+- [4. Estructura de contenidos](#4-estructura-de-contenidos)
+  - [4.1. Categorías y etiquetas](#41-categorías-y-etiquetas)
+  - [4.2. Páginas y menú principal](#42-páginas-y-menú-principal)
+  - [4.3. Entradas y tipo de contenido personalizado `Platos`](#43-entradas-y-tipo-de-contenido-personalizado-platos)
+- [5. Widgets y configuración del tema](#5-widgets-y-configuración-del-tema)
+  - [5.1. Pie de página y barra lateral](#51-pie-de-página-y-barra-lateral)
+- [6. Plugins y funcionalidades](#6-plugins-y-funcionalidades)
+- [7. Sindicación RSS](#7-sindicación-rss)
+  - [7.1. Feed propio](#71-feed-propio)
+  - [7.2. Feeds externos](#72-feeds-externos)
+- [8. Localización y página de contacto](#8-localización-y-página-de-contacto)
+- [9. Copias de seguridad y exportación](#9-copias-de-seguridad-y-exportación)
+  - [9.1. Copia con UpdraftPlus](#91-copia-con-updraftplus)
+  - [9.2. Exportación XML](#92-exportación-xml)
+- [10. Conclusiones](#10-conclusiones)
 
 ## 1. Infraestructura backend y despliegue con Docker Compose
 
@@ -98,38 +127,36 @@ max_execution_time = 300
 
 `upload_max_filesize` limita el tamaño de cada archivo y `post_max_size` limita el tamaño total de la petición. Por eso ambos valores se establecen en `64M`; cambiar solo el primero no sería suficiente para aceptar una subida grande.
 
-### 1.7. Seguridad contra vulnerabilidad `php2shell`
+### 1.7. Seguridad frente a `php2shell`
 
-#### Actualización de la imagen wordpress
+#### Actualización de la imagen de WordPress
 
-La reciente vulnerabilidad de php exige que se utilizen imágenes con php actualizado para mitigar esta vulnerabilidad.
-La forma más sencilla es volver a descargar la imagen de wordpress desde docker hub. En este caso se ha utilizado la imagen [wordpress:php8.5-apache](./infraestructura_docker/wpbrasa/docker-compose.yml#4), ya que si se especificaba una versión de wordpress no se actualizaba la imagen php.
+La reciente vulnerabilidad de PHP exige utilizar imágenes con PHP actualizado para mitigarla.
+La forma más sencilla es volver a descargar la imagen de WordPress desde Docker Hub. En este caso se ha utilizado la imagen [wordpress:php8.5-apache](./infraestructura_docker/wpbrasa/docker-compose.yml#L4), ya que, si se especificaba una versión concreta de WordPress, no se actualizaba la imagen de PHP.
 
 Se puede comprobar la versión de php del contenedor con los siguientes comandos:
 ```bash
 docker ps
 docker exec 'nombre del contenedor' php -v
 ```
-[imagen]
-Para utilizar la última version de la imagen, habría que descargar la última imagen y recrear el contenedor de wordpress.
+Para utilizar la última versión de la imagen, habría que descargarla y recrear el contenedor de WordPress:
 ```bash
 docker compose pull
 docker compose up -d --force-recreate pr3_wordpress
 docker exec wpBrasa_y_raiz php -v
 ```
-[imagen]
 
-De esta forma se puede mitigar la vulnerabilidad de `php2shell`, aunque se puede mejorar la seguridad contra esta amenaza desactivando la ejecución de scripts dentro de las subidas multimedia de wordpress.
+De esta forma se puede mitigar la vulnerabilidad de `php2shell`. Además, se puede mejorar la seguridad contra esta amenaza desactivando la ejecución de scripts dentro de las subidas multimedia de WordPress.
 
 #### Configuración del archivo vhost.conf
 El archivo [vhost.conf](./infraestructura_docker/wpbrasa/vhost.conf) se monta como configuración principal de Apache.
-[Este archivo](./infraestructura_docker/wpbrasa/vhost.conf#1-5) permite cambiar el nombre con el que se accede a la web para no tener que utilizar localhost.
+[Este archivo](./infraestructura_docker/wpbrasa/vhost.conf#L1-L5) permite cambiar el nombre con el que se accede a la web para no tener que utilizar `localhost`.
 ```apache
     ServerName brasayraiz.bistro
     DocumentRoot /var/www/html
 ```
 
-Además, también permite bloquear la ejecución de scripts en la subida de archivos a wordpress dentro de `wp-content/uploads`:
+Además, también permite bloquear la ejecución de scripts en la subida de archivos a WordPress dentro de `wp-content/uploads`:
 
 ```apache
 <Directory "/var/www/html/wp-content/uploads">
@@ -139,7 +166,7 @@ Además, también permite bloquear la ejecución de scripts en la subida de arch
 </Directory>
 ```
 
-De esta forma, un archivo PHP subido como contenido multimedia no se puede ejecutar desde Apache. La medida complementa la revisión de la imagen de PHP y mitiga el riesgo de una la carga maliciosa `php2shell`.
+De esta forma, un archivo PHP subido como contenido multimedia no se puede ejecutar desde Apache. La medida complementa la revisión de la imagen de PHP y mitiga el riesgo de una carga maliciosa relacionada con `php2shell`.
 
 ---
 
@@ -153,18 +180,18 @@ Una vez disponibles los contenedores, la configuración funcional del sitio se r
 - **Título del sitio:** `Brasa & Raíz | Restaurante Gourmet`.
 - **Descripción corta:** `Cocina de autor, producto local y maridaje selecto`.
 - **Logotipo e icono del sitio:** emblema circular personalizado sin fondo.
-- 
-![alt text](./capturas/2.1.2.png)
-![alt text](./capturas/2.1.png)
-### 2.2. Paleta de Colores, Tipografía y Cabecera
+![Configuración del logotipo e icono del sitio](./imágenes/2.1.2.png)
+![Identidad y tema de WordPress](./imágenes/2.1.png)
+
+### 2.2. Paleta de colores, tipografía y cabecera
 - **Paleta de colores:**
   - Fondo crema suave: `#FAF8F5`
   - Texto principal gris carbón: `#1E1E1E`
   - Acentos y botones terracota: `#B85D3B`
 - **Tipografía:** *Playfair Display* para encabezados y *Lato* para cuerpo de texto.
 
-- **Cabecera:** Configuración mediante el maquetador de wordpress con imagen destacada optimizada (< 200 KB).
-![alt text](./capturas/2.2.png)
+- **Cabecera:** Configuración mediante el maquetador de WordPress con una imagen destacada optimizada (< 200 KB).
+![Configuración de la cabecera](./imágenes/2.2.png)
 ## 3. Usuarios, roles y permisos
 
 Se crearon cuatro cuentas y se comprobó el acceso de cada una iniciando sesión por separado en `/wp-admin`:
@@ -177,11 +204,11 @@ Se crearon cuatro cuentas y se comprobó el acceso de cada una iniciando sesión
 | `cliente_joel` | Suscriptor | Lee el sitio público y edita únicamente su perfil. |
 
 La asignación se realiza desde **Usuarios > Añadir nuevo** y el rol determina las capacidades disponibles en el panel. La verificación se hizo comprobando que cada cuenta solo mostrase las opciones correspondientes a sus permisos.
-![alt text](./capturas/3.png)
-![alt text](./capturas/3.1.png)
-![alt text](./capturas/3.2.png)
-![alt text](./capturas/3.3.png)
-![alt text](./capturas/3.4.png)
+![Listado de usuarios y roles](./imágenes/3.png)
+![Configuración del administrador](./imágenes/3.1.png)
+![Configuración del autor](./imágenes/3.2.png)
+![Configuración del colaborador](./imágenes/3.3.png)
+![Configuración del suscriptor](./imágenes/3.4.png)
 
 ## 4. Estructura de contenidos
 
@@ -190,9 +217,11 @@ La asignación se realiza desde **Usuarios > Añadir nuevo** y el rol determina 
 Las entradas se organizaron con las siguientes taxonomías:
 
 - **Categorías:** `Promociones`, `Eventos` y `Novedad`.
-![alt text](./capturas/4.1.1.png)
+
+![Configuración de categorías](./imágenes/4.1.1.png)
 - **Etiquetas:** `vino`, `menú`, `degustación`, `ofertas` y `singluten`.
-![alt text](./capturas/4.1.2.png)
+
+![Configuración de etiquetas](./imágenes/4.1.2.png)
 
 ### 4.2. Páginas y menú principal
 
@@ -204,9 +233,10 @@ Se crearon las páginas que forman la estructura funcional del sitio y se incorp
 4. **Noticias**, como página de entradas.
 5. **Contacto**, con los datos y el formulario de consulta.
 6. **Sobre nosotros**, como página adicional creada con elementor.
-![alt text](./capturas/4.2.png)
 
-### 4.3. Entradas y custom post type `Platos`
+![Páginas y menú principal](./imágenes/4.2.png)
+
+### 4.3. Entradas y tipo de contenido personalizado `Platos`
 
 Se publicaron tres entradas de noticias con sus categorías y etiquetas:
 
@@ -220,14 +250,14 @@ Con **Custom Post Type UI** se registró el tipo de contenido personalizado `Pla
 - *Solomillo de vaca madurada con reducción de vino tinto* — 28 €.
 - *Texturas de chocolate 70% con AOVE y sal Maldon* — 9 €.
 
-![alt text](./capturas/4.3.png)
+![Tipo de contenido personalizado Platos](./imágenes/4.3.png)
 
 ## 5. Widgets y configuración del tema
 
 ### 5.1. Pie de página y barra lateral
 
 - Se añadió un widget de pie de página con el texto `Restaurante Gourmet Joel - 2025`.
-![alt text](./capturas/5.1.png)
+![Widgets del pie de página y la barra lateral](./imágenes/5.1.png)
 - En la barra lateral se incorporaron los widgets de **Buscador** y **Últimas entradas**.
 - También se reservaron bloques RSS para mostrar contenidos externos de gastronomía.
 
@@ -245,7 +275,7 @@ Los plugins se instalaron y activaron desde **Plugins > Añadir nuevo**. Cada un
 | **Elementor** | Edición de la página `Sobre nosotros` mediante bloques y contenedores. |
 | **Custom Post Type UI** | Registro y gestión del CPT `Platos`, descrito en el apartado 4.3. |
 
-![alt text](./capturas/6.png)
+![Plugins instalados y configurados](./imágenes/6.png)
 
 ## 7. Sindicación RSS
 
@@ -278,8 +308,20 @@ Se instaló y configuró **UpdraftPlus**, vinculándolo con Google Drive. Se gen
 - Plugins.
 - Temas.
 - Archivos subidos.
-- 
-![alt text](./capturas/9.png)
+
+![Configuración de la copia de seguridad](./imágenes/9.png)
 ### 9.2. Exportación XML
 
 Desde **Herramientas > Exportar** se generó el [archivo XML](./copias_seguridad/brasaamprazbistrgourmet.WordPress.2026-11-06.xml) nativo de WordPress, incluyendo las entradas del sitio para facilitar su migración a otra instalación. El archivo XML se entrega junto con la práctica.
+
+## 10. Conclusiones
+
+La práctica deja desplegado un sitio WordPress funcional y documentado sobre Docker Compose. Se configuraron los servicios, usuarios, contenidos, plugins, formularios, feeds RSS y copias de seguridad, incorporando además medidas básicas de protección para las subidas multimedia. La exportación XML y los volúmenes persistentes permiten conservar y trasladar la información del sitio.
+
+### 10.1. Verificación final
+
+- Sitio web disponible en el puerto `8082`.
+- phpMyAdmin disponible en el puerto `8083`.
+- Formularios de contacto y reservas configurados.
+- Feed RSS propio y feeds externos incorporados.
+- Copia de seguridad y exportación XML generadas correctamente.
