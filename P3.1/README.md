@@ -8,33 +8,42 @@
 ---
 # Índice
 
-- [1. Infraestructura backend y despliegue con Docker Compose](#1-infraestructura-backend-y-despliegue-con-docker-compose)
-  - [1.1. Arquitectura de la solución](#11-arquitectura-de-la-solución)
-  - [1.2. Puesta en marcha](#12-puesta-en-marcha)
-  - [1.3. Configuración de los servicios](#13-configuración-de-los-servicios)
-  - [1.4. Red y persistencia](#14-red-y-persistencia)
-  - [1.5. Inicialización de WordPress y prefijo de tablas](#15-inicialización-de-wordpress-y-prefijo-de-tablas)
-  - [1.6. Límites de PHP para las subidas](#16-límites-de-php-para-las-subidas)
-  - [1.7. Seguridad frente a `php2shell`](#17-seguridad-frente-a-php2shell)
-- [2. Configuración inicial de WordPress](#2-configuración-inicial-de-wordpress)
-  - [2.1. Identidad y tema](#21-identidad-y-tema)
-  - [2.2. Paleta de colores, tipografía y cabecera](#22-paleta-de-colores-tipografía-y-cabecera)
-- [3. Usuarios, roles y permisos](#3-usuarios-roles-y-permisos)
-- [4. Estructura de contenidos](#4-estructura-de-contenidos)
-  - [4.1. Categorías y etiquetas](#41-categorías-y-etiquetas)
-  - [4.2. Páginas y menú principal](#42-páginas-y-menú-principal)
-  - [4.3. Entradas y tipo de contenido personalizado `Platos`](#43-entradas-y-tipo-de-contenido-personalizado-platos)
-- [5. Widgets y configuración del tema](#5-widgets-y-configuración-del-tema)
-  - [5.1. Pie de página y barra lateral](#51-pie-de-página-y-barra-lateral)
-- [6. Plugins y funcionalidades](#6-plugins-y-funcionalidades)
-- [7. Sindicación RSS](#7-sindicación-rss)
-  - [7.1. Feed propio](#71-feed-propio)
-  - [7.2. Feeds externos](#72-feeds-externos)
-- [8. Localización y página de contacto](#8-localización-y-página-de-contacto)
-- [9. Copias de seguridad y exportación](#9-copias-de-seguridad-y-exportación)
-  - [9.1. Copia con UpdraftPlus](#91-copia-con-updraftplus)
-  - [9.2. Exportación XML](#92-exportación-xml)
-- [10. Conclusiones](#10-conclusiones)
+- [Memoria Técnica — Práctica 3.1: Sitio Web Restaurante Gourmet](#memoria-técnica--práctica-31-sitio-web-restaurante-gourmet)
+- [Índice](#índice)
+  - [1. Infraestructura backend y despliegue con Docker Compose](#1-infraestructura-backend-y-despliegue-con-docker-compose)
+    - [1.1. Arquitectura de la solución](#11-arquitectura-de-la-solución)
+    - [1.2. Puesta en marcha](#12-puesta-en-marcha)
+    - [1.3. Configuración de los servicios](#13-configuración-de-los-servicios)
+      - [WordPress y Apache](#wordpress-y-apache)
+      - [MariaDB](#mariadb)
+      - [phpMyAdmin](#phpmyadmin)
+    - [1.4. Red y persistencia](#14-red-y-persistencia)
+    - [1.5. Inicialización de WordPress y prefijo de tablas](#15-inicialización-de-wordpress-y-prefijo-de-tablas)
+    - [1.6. Límites de PHP para las subidas](#16-límites-de-php-para-las-subidas)
+    - [1.7. Seguridad frente a `php2shell`](#17-seguridad-frente-a-php2shell)
+      - [Actualización de la imagen de WordPress](#actualización-de-la-imagen-de-wordpress)
+      - [Configuración del archivo vhost.conf](#configuración-del-archivo-vhostconf)
+  - [2. Configuración inicial de WordPress](#2-configuración-inicial-de-wordpress)
+    - [2.1. Identidad y tema](#21-identidad-y-tema)
+    - [2.2. Paleta de colores, tipografía y cabecera](#22-paleta-de-colores-tipografía-y-cabecera)
+  - [3. Usuarios, roles y permisos](#3-usuarios-roles-y-permisos)
+  - [4. Estructura de contenidos](#4-estructura-de-contenidos)
+    - [4.1. Categorías y etiquetas](#41-categorías-y-etiquetas)
+    - [4.2. Páginas y menú principal](#42-páginas-y-menú-principal)
+    - [4.3. Entradas y tipo de contenido personalizado `Platos`](#43-entradas-y-tipo-de-contenido-personalizado-platos)
+  - [5. Widgets y configuración del tema](#5-widgets-y-configuración-del-tema)
+    - [5.1. Pie de página y barra lateral](#51-pie-de-página-y-barra-lateral)
+  - [6. Plugins y funcionalidades](#6-plugins-y-funcionalidades)
+  - [7. Sindicación RSS](#7-sindicación-rss)
+    - [7.1. Feed propio](#71-feed-propio)
+    - [7.2. Feeds externos](#72-feeds-externos)
+  - [8. Localización y página de contacto](#8-localización-y-página-de-contacto)
+  - [9. Copias de seguridad y exportación](#9-copias-de-seguridad-y-exportación)
+    - [9.1. Copia con UpdraftPlus](#91-copia-con-updraftplus)
+      - [Importación a wordpress.com](#importación-a-wordpresscom)
+    - [9.2. Exportación XML](#92-exportación-xml)
+  - [10. Conclusiones](#10-conclusiones)
+    - [10.1. Verificación final](#101-verificación-final)
 
 ## 1. Infraestructura backend y despliegue con Docker Compose
 
@@ -310,6 +319,12 @@ Se instaló y configuró **UpdraftPlus**, vinculándolo con Google Drive. Se gen
 - Archivos subidos.
 
 ![Configuración de la copia de seguridad](./imágenes/9.png)
+#### Importación a wordpress.com
+
+Se ha importado la copia de seguridad a una página web con wordpress.com en la página [restaurante-jml.blog](http://restaurante-jml.blog)
+
+![Configuración de la copia de seguridad](./imágenes/9.1.png)
+
 ### 9.2. Exportación XML
 
 Desde **Herramientas > Exportar** se generó el [archivo XML](./copias_seguridad/brasaamprazbistrgourmet.WordPress.2026-11-06.xml) nativo de WordPress, incluyendo las entradas del sitio para facilitar su migración a otra instalación. El archivo XML se entrega junto con la práctica.
