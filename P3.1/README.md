@@ -124,7 +124,7 @@ Además, `WP_HOME` y `WP_SITEURL` se fijan en `WORDPRESS_CONFIG_EXTRA` para evit
 
 ### 1.6. Límites de PHP para las subidas
 
-El archivo [uploads.ini](./infraestructura_docker/wpbrasa/uploads.ini) se monta en el directorio de configuración de PHP. Su contenido aumenta el límite de subida para poder probar la optimización de imágenes con Smush:
+El archivo [uploads.ini](./infraestructura_docker/wpbrasa/uploads.ini) se monta en el directorio de configuración de PHP. Su contenido aumenta el límite de subida para poder probar la optimización de imagenes con Smush:
 
 ```ini
 file_uploads = On
@@ -140,7 +140,7 @@ max_execution_time = 300
 
 #### Actualización de la imagen de WordPress
 
-La reciente vulnerabilidad de PHP exige utilizar imágenes con PHP actualizado para mitigarla.
+La reciente vulnerabilidad de PHP exige utilizar imagenes con PHP actualizado para mitigarla.
 La forma más sencilla es volver a descargar la imagen de WordPress desde Docker Hub. En este caso se ha utilizado la imagen [wordpress:php8.5-apache](./infraestructura_docker/wpbrasa/docker-compose.yml#L4), ya que, si se especificaba una versión concreta de WordPress, no se actualizaba la imagen de PHP.
 
 Se puede comprobar la versión de php del contenedor con los siguientes comandos:
@@ -189,8 +189,8 @@ Una vez disponibles los contenedores, la configuración funcional del sitio se r
 - **Título del sitio:** `Brasa & Raíz | Restaurante Gourmet`.
 - **Descripción corta:** `Cocina de autor, producto local y maridaje selecto`.
 - **Logotipo e icono del sitio:** emblema circular personalizado sin fondo.
-![Configuración del logotipo e icono del sitio](./imágenes/2.1.2.png)
-![Identidad y tema de WordPress](./imágenes/2.1.png)
+![Configuración del logotipo e icono del sitio](./imagenes/2.1.2.png)
+![Identidad y tema de WordPress](./imagenes/2.1.png)
 
 ### 2.2. Paleta de colores, tipografía y cabecera
 - **Paleta de colores:**
@@ -200,7 +200,7 @@ Una vez disponibles los contenedores, la configuración funcional del sitio se r
 - **Tipografía:** *Playfair Display* para encabezados y *Lato* para cuerpo de texto.
 
 - **Cabecera:** Configuración mediante el maquetador de WordPress con una imagen destacada optimizada (< 200 KB).
-![Configuración de la cabecera](./imágenes/2.2.png)
+![Configuración de la cabecera](./imagenes/2.2.png)
 ## 3. Usuarios, roles y permisos
 
 Se crearon cuatro cuentas y se comprobó el acceso de cada una iniciando sesión por separado en `/wp-admin`:
@@ -213,11 +213,11 @@ Se crearon cuatro cuentas y se comprobó el acceso de cada una iniciando sesión
 | `cliente_joel` | Suscriptor | Lee el sitio público y edita únicamente su perfil. |
 
 La asignación se realiza desde **Usuarios > Añadir nuevo** y el rol determina las capacidades disponibles en el panel. La verificación se hizo comprobando que cada cuenta solo mostrase las opciones correspondientes a sus permisos.
-![Listado de usuarios y roles](./imágenes/3.png)
-![Configuración del administrador](./imágenes/3.1.png)
-![Configuración del autor](./imágenes/3.2.png)
-![Configuración del colaborador](./imágenes/3.3.png)
-![Configuración del suscriptor](./imágenes/3.4.png)
+![Listado de usuarios y roles](./imagenes/3.png)
+![Configuración del administrador](./imagenes/3.1.png)
+![Configuración del autor](./imagenes/3.2.png)
+![Configuración del colaborador](./imagenes/3.3.png)
+![Configuración del suscriptor](./imagenes/3.4.png)
 
 ## 4. Estructura de contenidos
 
@@ -227,10 +227,10 @@ Las entradas se organizaron con las siguientes taxonomías:
 
 - **Categorías:** `Promociones`, `Eventos` y `Novedad`.
 
-![Configuración de categorías](./imágenes/4.1.1.png)
+![Configuración de categorías](./imagenes/4.1.1.png)
 - **Etiquetas:** `vino`, `menú`, `degustación`, `ofertas` y `singluten`.
 
-![Configuración de etiquetas](./imágenes/4.1.2.png)
+![Configuración de etiquetas](./imagenes/4.1.2.png)
 
 ### 4.2. Páginas y menú principal
 
@@ -243,7 +243,7 @@ Se crearon las páginas que forman la estructura funcional del sitio y se incorp
 5. **Contacto**, con los datos y el formulario de consulta.
 6. **Sobre nosotros**, como página adicional creada con elementor.
 
-![Páginas y menú principal](./imágenes/4.2.png)
+![Páginas y menú principal](./imagenes/4.2.png)
 
 ### 4.3. Entradas y tipo de contenido personalizado `Platos`
 
@@ -259,14 +259,14 @@ Con **Custom Post Type UI** se registró el tipo de contenido personalizado `Pla
 - *Solomillo de vaca madurada con reducción de vino tinto* — 28 €.
 - *Texturas de chocolate 70% con AOVE y sal Maldon* — 9 €.
 
-![Tipo de contenido personalizado Platos](./imágenes/4.3.png)
+![Tipo de contenido personalizado Platos](./imagenes/4.3.png)
 
 ## 5. Widgets y configuración del tema
 
 ### 5.1. Pie de página y barra lateral
 
 - Se añadió un widget de pie de página con el texto `Restaurante Gourmet Joel - 2025`.
-![Widgets del pie de página y la barra lateral](./imágenes/5.1.png)
+![Widgets del pie de página y la barra lateral](./imagenes/5.1.png)
 - En la barra lateral se incorporaron los widgets de **Buscador** y **Últimas entradas**.
 - También se reservaron bloques RSS para mostrar contenidos externos de gastronomía.
 
@@ -276,7 +276,7 @@ Los plugins se instalaron y activaron desde **Plugins > Añadir nuevo**. Cada un
 
 | Plugin o herramienta | Configuración realizada |
 | --- | --- |
-| **Smush** | Compresión automática de imágenes y activación de *Lazy Load*. Se comprobó la subida de archivos superiores a 2 MB después de ajustar `uploads.ini`. |
+| **Smush** | Compresión automática de imagenes y activación de *Lazy Load*. Se comprobó la subida de archivos superiores a 2 MB después de ajustar `uploads.ini`. |
 | **GTranslate / Weglot** | Selector de idioma con traducción automática al inglés. |
 | **WP-Polls** | Encuesta «¿Cuál es tu plato favorito?» con cinco respuestas, insertada en `Carta` mediante `[poll id="1"]`. |
 | **WPForms** | Formulario de contacto con Nombre, Apellidos, Edad, Correo electrónico y Mensaje. |
@@ -284,7 +284,7 @@ Los plugins se instalaron y activaron desde **Plugins > Añadir nuevo**. Cada un
 | **Elementor** | Edición de la página `Sobre nosotros` mediante bloques y contenedores. |
 | **Custom Post Type UI** | Registro y gestión del CPT `Platos`, descrito en el apartado 4.3. |
 
-![Plugins instalados y configurados](./imágenes/6.png)
+![Plugins instalados y configurados](./imagenes/6.png)
 
 ## 7. Sindicación RSS
 
@@ -318,12 +318,12 @@ Se instaló y configuró **UpdraftPlus**, vinculándolo con Google Drive. Se gen
 - Temas.
 - Archivos subidos.
 
-![Configuración de la copia de seguridad](./imágenes/9.png)
+![Configuración de la copia de seguridad](./imagenes/9.png)
 #### Importación a wordpress.com
 
 Se ha importado la copia de seguridad a una página web con wordpress.com en la página [restaurante-jml.blog](http://restaurante-jml.blog)
 
-![Configuración de la copia de seguridad](./imágenes/9.1.png)
+![Configuración de la copia de seguridad](./imagenes/9.1.png)
 
 ### 9.2. Exportación XML
 
