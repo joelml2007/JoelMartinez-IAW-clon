@@ -112,7 +112,7 @@ Para coordinar el trabajo entre ambas parejas y completar las fases de colaborac
 
 ![Hoja Costes_y_plazos.xlsx compartida con permiso de editor a Alpha](./img/B5a_compartir_excel.png)
 
-![Evento en Google Calendar con enlace a la hoja de costes](./img/)
+![Evento en Google Calendar con enlace a la hoja de costes](./img/B5e_evento_calendario.png)
 
 ![Reunión en Google Meet creada y compartida con el grupo Alpha](./img/B5b_reunion_meet.png)
 
@@ -120,7 +120,11 @@ Para coordinar el trabajo entre ambas parejas y completar las fases de colaborac
 
 ![Cambio propuesto en modo sugerencia en el acta Acuerdo de colaboración](./img/B5d_sugerencia_acta.png)
 
-![Formulario completado por los miembros de Beta](./img/B5e_formulario_seguimiento.png)
+![Formulario completado por los miembros de Beta](./img/B5f_formulario_seguimiento_1.png)
+
+![Formulario completado por los miembros de Beta](./img/B5f_formulario_seguimiento_2.png)
+
+![Notas en keep](./img/B5g_notas_keep.png)
 
 ### Deducción técnica
 
