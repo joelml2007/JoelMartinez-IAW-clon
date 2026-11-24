@@ -45,8 +45,6 @@ Se ha creado el libro `Costes_y_plazos.xlsx` en **Excel de Microsoft 365** utili
 
 ### Evidencia
 
-> 📸 **[COMPLETAR: Sustituir por tu captura en `img/B1_hoja_calculos.png` donde se vea la hoja `Costes` completa y la barra de fórmulas mostrando `BUSCARX`, `% coste` con `$` o `SI`]**
-
 ![Hoja Costes con datos propios y fórmulas visibles](./img/B1_hoja_calculos.png)
 
 ### Deducción técnica
@@ -60,8 +58,6 @@ Centralizar los precios por hora en la hoja `Tarifas` y enlazarlos con `BUSCARX`
 Para evitar errores tipográficos al asignar perfiles en la hoja `Costes`, se ha aplicado una regla de **Validación de datos** de tipo *Lista* sobre el rango `B2:B7`, apuntando dinámicamente al rango `=Tarifas!$A$2:$A$5`.
 
 ### Evidencia
-
-> 📸 **[COMPLETAR: Sustituir por tu captura en `img/B2_lista_desplegable.png` con el menú desplegable abierto en la columna B mostrando los perfiles de `Tarifas`. Opcionalmente añade una segunda captura del aviso de error al escribir un perfil inexistente.]**
 
 ![Lista desplegable de perfiles en la columna B](./img/B2_lista_desplegable.png)
 
@@ -77,7 +73,6 @@ Con el objetivo de compartir el libro con permiso de **editor** sin exponer la l
 
 ### Evidencia
 
-> 📸 **[COMPLETAR: Sustituir por tu captura en `img/B3_hoja_protegida.png` mostrando el aviso de Excel al intentar editar una celda con fórmula (columna D, E, G o H).]**
 
 ![Aviso de Excel al intentar modificar una celda protegida](./img/B3_hoja_protegida.png)
 
@@ -93,57 +88,41 @@ Se ha insertado un gráfico circular 2D vinculado a los rangos `A2:A7` (Tarea) y
 
 ### Evidencia
 
-> 📸 **[COMPLETAR: Sustituir por tu captura en `img/B4_grafico_circular.png` donde se vea el gráfico circular junto a la tabla de costes.]**
-
 ![Gráfico circular de distribución del coste por tarea](./img/B4_grafico_circular.png)
 
 ### Deducción y lectura de datos
-*(Nota: ajusta los nombres de tareas y porcentajes si cambiaste los datos del Excel).*
 
 El gráfico evidencia que **Desarrollo Backend y API REST** es la partida de mayor impacto económico con **2.310 € (25,08 % del total)**, seguida de **Desarrollo Frontend y carrito** con **1.890 € (20,52 %)**. Entre ambas tareas de desarrollo absorben casi la mitad del presupuesto (**45,60 %**) y coinciden con las únicas partidas marcadas con el aviso `"Revisar"` por superar las 40 horas. En contraste, el análisis inicial (**11,94 %**) y las pruebas QA (**12,16 %**) representan una fracción menor. Esto indica que cualquier desviación en la fase de desarrollo tendrá el mayor efecto sobre el coste y el plazo, por lo que conviene validar bien los requisitos con Alpha antes de comenzar la implementación.
 
 ---
 
-## B5 · Colaboración en los documentos de Alpha (1,5 p)
+## B5 · Compartición, reunión en Meet y colaboración en los documentos de Alpha (1,5 p)
 
-> ⚠️ **[INSTRUCCIÓN ANTES DE ENTREGAR: Conserva únicamente la Opción A si la pareja Alpha te compartió sus documentos, o borra la Opción A y conserva la Opción B si Alpha no respondió.]**
+### Contexto
 
-### Opción A · Colaboración completada con Alpha (Google Workspace)
+Para coordinar el trabajo entre ambas parejas y completar las fases de colaboración entre Microsoft 365 y Google Workspace, se han llevado a cabo las siguientes acciones:
 
-#### Contexto
-Tras compartir nuestro libro `Costes_y_plazos.xlsx` con permiso de **editor** únicamente para las cuentas de Alpha, hemos participado en sus recursos compartidos de Google Workspace:
-1. **Documento `Requisitos del software`:** se ha revisado el contenido y publicado un comentario con `@mención` dirigido a `[COMPLETAR: @nombre_compañero_Alpha]` preguntando/aclarando: *«`[COMPLETAR: copia aquí el texto de tu comentario]`»*.
-2. **Reunión y acta `Acuerdo de colaboración`:** tras asistir a la videollamada en Google Meet el `[COMPLETAR: fecha y hora]` con los 4 integrantes conectados, se activó el **modo sugerencia** en el acta y se propuso la siguiente modificación en el acuerdo nº `[COMPLETAR: 1, 2 o 3]`: *«`[COMPLETAR: explica brevemente el cambio propuesto]`»*.
-3. **Formulario de Google Forms:** cada miembro de Beta respondió a las 4 preguntas del formulario enviado por Alpha.
+1. **Compartición de la hoja de cálculo `Costes_y_plazos.xlsx`:** desde Microsoft 365 se ha compartido el libro con el grupo Alpha asignando el rol de **editor** y restringiendo el acceso únicamente a sus cuentas específicas.
+2. **Creación y compartición de la reunión en Google Meet:** se ha creado el evento/reunión en Google Meet para el `[COMPLETAR: fecha y hora]`, configurando la invitación con aviso previo, adjuntando el enlace a la hoja de costes y compartiendo la convocatoria con los integrantes de Alpha y Beta (conectándose los 4 miembros).
+3. **Documento `Requisitos del software`:** se ha revisado el documento de Alpha y publicado un comentario con `@mención` dirigido a `Carlos Vlad` preguntando/aclarando: *«`La duración de la fase 1 en los requisitos`»*.
+4. **Acta `Acuerdo de colaboración`:** se ha activado el **modo sugerencia** en el acta y se ha propuesto la siguiente modificación en el acuerdo nº `3`: *«`Acortar la ventana de tiempo para responder al formulario de seguimiento`»*.
+5. **Formulario de Google Forms:** cada miembro de Beta ha respondido a las 4 preguntas del formulario enviado por Alpha.
+### Evidencias
 
-#### Evidencias
+![Hoja Costes_y_plazos.xlsx compartida con permiso de editor a Alpha](./img/B5a_compartir_excel.png)
 
-> 📸 **[COMPLETAR: Sustituir por tus capturas en `img/B5a_comentario_mencion.png` (comentario con `@mención` en Requisitos) y `img/B5b_sugerencia_acta.png` (cambio propuesto en modo sugerencia en el Acta).]**
+![Reunión en Google Meet creada y compartida con el grupo Alpha](./img/B5b_reunion_meet.png)
 
-![Comentario con mención en Requisitos del software](./img/B5a_comentario_mencion.png)
+![Comentario con mención en Requisitos del software](./img/B5c_comentario_mencion.png)
 
-![Cambio propuesto en modo sugerencia en el acta Acuerdo de colaboración](./img/B5b_sugerencia_acta.png)
+![Cambio propuesto en modo sugerencia en el acta Acuerdo de colaboración](./img/B5d_sugerencia_acta.png)
 
-#### Deducción técnica
-La `@mención` dentro del comentario vincula la consulta directamente a un fragmento concreto del documento y notifica al responsable de Alpha, manteniendo la trazabilidad dentro del propio archivo sin dispersar conversaciones por correo. Por su parte, el **modo sugerencia** permite negociar modificaciones en un documento de acuerdos mostrando exactamente qué se añade o elimina sin sobrescribir el texto original hasta que el autor lo apruebe o rechace de forma explícita.
+![Formulario completado por los miembros de Beta](./img/B5e_formulario_seguimiento.png)
 
----
+### Deducción técnica
 
-### Opción B · Contingencia: documentación del intento (si Alpha no responde)
+Compartir `Costes_y_plazos.xlsx` de forma restringida con permiso de editor permite a ambos equipos trabajar sobre una única fuente de verdad sin duplicar archivos por correo, manteniendo intactas las fórmulas gracias a la protección de la hoja. La creación y compartición del evento de Google Meet centraliza la convocatoria y los enlaces de trabajo en un solo punto, facilitando la coordinación síncrona. Por último, la `@mención` vincula cada duda a un fragmento exacto del documento notificando al responsable de Alpha, mientras que el **modo sugerencia** permite negociar cambios en el acta mostrando exactamente qué se añade o elimina sin sobrescribir el texto original hasta su aprobación explícita.
 
-#### Contexto
-Desde la pareja Beta se ha completado la compartición de `Costes_y_plazos.xlsx` con permiso de **editor** para las cuentas de Alpha y se ha contactado con ellos el `[COMPLETAR: fecha y hora]` a través de `[COMPLETAR: correo electrónico / Teams / Aules]` solicitando acceso a los documentos *«Requisitos del software»* y *«Acuerdo de colaboración»*, así como el enlace a la reunión de Meet y al formulario, sin haber recibido acceso ni respuesta antes del cierre de la entrega.
-
-#### Evidencias
-
-> 📸 **[COMPLETAR: Sustituir por tus capturas en `img/B5_compartido_con_alpha.png` (panel de compartir de Excel mostrando el permiso de editor enviado a Alpha) y `img/B5_intento_contacto_alpha.png` (mensaje/correo enviado con fecha y hora visibles solicitando acceso).]**
-
-![Excel compartido con permiso de editor a la pareja Alpha](./img/B5_compartido_con_alpha.png)
-
-![Solicitud de acceso enviada a la pareja Alpha](./img/B5_intento_contacto_alpha.png)
-
-#### Deducción técnica
-Aunque las suites SaaS permiten coedición en tiempo real entre equipos, el trabajo colaborativo depende de la gestión oportuna de permisos y de la coordinación entre ambas partes. Documentar la compartición de nuestro archivo y la solicitud de acceso en plazo acredita la disponibilidad operativa de Beta para ejecutar las fases de revisión, sugerencia y respuesta.
 
 ---
 
