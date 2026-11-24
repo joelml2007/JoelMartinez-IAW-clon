@@ -103,7 +103,7 @@ El gráfico evidencia que **Desarrollo Backend y API REST** es la partida de may
 Para coordinar el trabajo entre ambas parejas y completar las fases de colaboración entre Microsoft 365 y Google Workspace, se han llevado a cabo las siguientes acciones:
 
 1. **Compartición de la hoja de cálculo `Costes_y_plazos.xlsx`:** desde Microsoft 365 se ha compartido el libro con el grupo Alpha asignando el rol de **editor** y restringiendo el acceso únicamente a sus cuentas específicas.
-2. **Creación y compartición de la reunión en Google Meet:** se ha creado el evento/reunión en Google Meet para el `[COMPLETAR: fecha y hora]`, configurando la invitación con aviso previo, adjuntando el enlace a la hoja de costes y compartiendo la convocatoria con los integrantes de Alpha y Beta (conectándose los 4 miembros).
+2. **Creación y compartición de la reunión en Google Meet:** se ha creado el evento/reunión en Google Meet para el `14:00`, configurando la invitación con aviso previo, adjuntando el enlace a la hoja de costes y compartiendo la convocatoria con los integrantes de Alpha y Beta (conectándose los 4 miembros).
 3. **Documento `Requisitos del software`:** se ha revisado el documento de Alpha y publicado un comentario con `@mención` dirigido a `Carlos Vlad` preguntando/aclarando: *«`La duración de la fase 1 en los requisitos`»*.
 4. **Acta `Acuerdo de colaboración`:** se ha activado el **modo sugerencia** en el acta y se ha propuesto la siguiente modificación en el acuerdo nº `3`: *«`Acortar la ventana de tiempo para responder al formulario de seguimiento`»*.
 5. **Formulario de Google Forms:** cada miembro de Beta ha respondido a las 4 preguntas del formulario enviado por Alpha.
@@ -111,6 +111,8 @@ Para coordinar el trabajo entre ambas parejas y completar las fases de colaborac
 ### Evidencias
 
 ![Hoja Costes_y_plazos.xlsx compartida con permiso de editor a Alpha](./img/B5a_compartir_excel.png)
+
+![Evento en Google Calendar con enlace a la hoja de costes](./img/)
 
 ![Reunión en Google Meet creada y compartida con el grupo Alpha](./img/B5b_reunion_meet.png)
 
