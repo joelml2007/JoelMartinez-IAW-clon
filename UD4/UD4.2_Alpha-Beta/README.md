@@ -47,6 +47,8 @@ Se ha creado el libro `Costes_y_plazos.xlsx` en **Excel de Microsoft 365** utili
 
 ![Hoja Costes con datos propios y fórmulas visibles](./img/B1_hoja_calculos.png)
 
+*La hoja muestra las tareas, tarifas y cálculos automáticos del presupuesto.*
+
 ### Deducción técnica
 Centralizar los precios por hora en la hoja `Tarifas` y enlazarlos con `BUSCARX` utilizando referencias absolutas (`$A$2:$A$5` y `$E$8`) elimina la duplicidad de datos y evita errores al arrastrar fórmulas. Ante cualquier ajuste de horas o actualización de tarifas, el coste por tarea, el presupuesto total, el peso porcentual y la alerta automática de tareas críticas (> 40 h) se recalculan de forma inmediata y coherente.
 
@@ -60,6 +62,8 @@ Para evitar errores tipográficos al asignar perfiles en la hoja `Costes`, se ha
 ### Evidencia
 
 ![Lista desplegable de perfiles en la columna B](./img/B2_lista_desplegable.png)
+
+*El menú desplegable permite seleccionar un perfil válido para cada tarea.*
 
 ### Deducción técnica
 La validación mediante lista desplegable impone integridad referencial entre ambas hojas. Si un colaborador o el cliente Alpha intentara escribir manualmente un perfil inexistente o con una errata (por ejemplo, un espacio extra o una mayúscula distinta), Excel rechaza la entrada y evita que `BUSCARX` devuelva celdas vacías o errores de cálculo en el presupuesto.
@@ -76,6 +80,8 @@ Con el objetivo de compartir el libro con permiso de **editor** sin exponer la l
 
 ![Aviso de Excel al intentar modificar una celda protegida](./img/B3_hoja_protegida.png)
 
+*Excel bloquea la edición de una celda que contiene una fórmula protegida.*
+
 ### Deducción técnica
 Al proteger la hoja de forma selectiva, Excel impide cualquier alteración accidental o intencionada sobre los precios por hora, las fórmulas y los totales, mientras permite editar los campos de entrada (`Tarea`, `Perfil`, `Horas` y `Semanas`) recalculando automáticamente el resultado. De este modo, el cliente puede simular distintos escenarios de esfuerzo y plazo sin riesgo de romper el modelo presupuestario.
 
@@ -89,6 +95,8 @@ Se ha insertado un gráfico circular 2D vinculado a los rangos `A2:A7` (Tarea) y
 ### Evidencia
 
 ![Gráfico circular de distribución del coste por tarea](./img/B4_grafico_circular.png)
+
+*El gráfico compara el peso de cada tarea en el coste total del proyecto.*
 
 ### Deducción y lectura de datos
 
@@ -112,19 +120,35 @@ Para coordinar el trabajo entre ambas parejas y completar las fases de colaborac
 
 ![Hoja Costes_y_plazos.xlsx compartida con permiso de editor a Alpha](./img/B5a_compartir_excel.png)
 
+*La captura muestra el libro compartido con el grupo Alpha como editor.*
+
 ![Evento en Google Calendar con enlace a la hoja de costes](./img/B5e_evento_calendario.png)
+
+*El evento de Calendar incluye la convocatoria y el enlace a la hoja de costes.*
 
 ![Reunión en Google Meet creada y compartida con el grupo Alpha](./img/B5b_reunion_meet.png)
 
+*La reunión de Meet se creó y compartió con los participantes de ambos grupos.*
+
 ![Comentario con mención en Requisitos del software](./img/B5c_comentario_mencion.png)
+
+*El comentario incluye una mención para consultar un requisito con su responsable.*
 
 ![Cambio propuesto en modo sugerencia en el acta Acuerdo de colaboración](./img/B5d_sugerencia_acta.png)
 
+*La propuesta de cambio queda registrada en el acta como sugerencia.*
+
 ![Formulario completado por los miembros de Beta](./img/B5f_formulario_seguimiento_1.jpeg)
+
+*Primera captura de las respuestas de Beta al formulario de seguimiento.*
 
 ![Formulario completado por los miembros de Beta](./img/B5f_formulario_seguimiento_2.jpeg)
 
+*Segunda captura de las respuestas de Beta al formulario de seguimiento.*
+
 ![Notas en keep](./img/B5g_notas_keep.jpeg)
+
+*Las notas de Keep recogen información útil para coordinar el trabajo.*
 
 ### Deducción técnica
 
@@ -145,9 +169,19 @@ Para verificar el control de acceso sobre `Costes_y_plazos.xlsx` en Microsoft 36
 
 ![Acceso denegado o solicitud de inicio de sesión en incógnito estando restringido](./img/B6a_incognito_restringido.png)
 
+*Con el acceso restringido, la ventana de incógnito solicita iniciar sesión o deniega el acceso.*
+
 ![Acceso abierto sin autenticación en incógnito con cualquiera con el enlace](./img/B6b_incognito_publico.png)
+
+*Al habilitar el enlace público, el archivo se abre sin autenticación.*
+
 ![Borrado de los permisos de enlace público](./img/B6c_permisos_borrados.png)
+
+*Se elimina el vínculo público para retirar el acceso anónimo.*
+
 ![Confirmación de permisos restaurados a acceso restringido](./img/B6d_permisos_restringidos.png)
+
+*La configuración final confirma que el archivo vuelve a estar restringido.*
 
 ### Deducción técnica (riesgo de «cualquiera con el enlace»)
 Al habilitar la opción **«cualquiera con el enlace»**, la seguridad del archivo deja de basarse en la identidad autenticada del usuario y pasa a depender únicamente de que la URL no se filtre. Si el enlace se reenvía por error, queda guardado en un historial compartido o se expone en un chat, cualquier persona ajena a la organización puede consultar información confidencial (como tarifas internas y costes del proyecto) sin iniciar sesión. Si además se otorgó permiso de edición, un tercero anónimo podría alterar o destruir datos sin dejar constancia de autoría real en el historial de versiones.
