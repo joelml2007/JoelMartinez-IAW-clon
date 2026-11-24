@@ -2,10 +2,10 @@
 
 - **Módulo:** Implantación de Aplicaciones Web (IAW) — 2º ASIR (CIPFP Mislata · Curso 2026-27)
 - **Alumno:** Joel Martínez López
-- **Compañero/a de pareja (Beta):** `[COMPLETAR: Nombre y apellidos de tu compañero/a]`
-- **Pareja cliente (Alpha · Google Workspace):** `[COMPLETAR: Nombres de los miembros de Alpha]`
+- **Compañero/a de pareja (Beta):** `Daniel Paselskyy`
+- **Pareja cliente (Alpha - Google Worpskace)** `Carlos, Mauri`
 - **Suite asignada:** Microsoft 365 (Excel Online / OneDrive)
-- **Fecha de realización:** `[COMPLETAR: DD/MM/2026]`
+- **Fecha de realización:** `24/11/2026`
 - **Archivo Excel entregado:** [`archivos/Costes_y_plazos.xlsx`](./archivos/Costes_y_plazos.xlsx)
 
 ---
