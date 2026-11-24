@@ -107,6 +107,7 @@ Para coordinar el trabajo entre ambas parejas y completar las fases de colaborac
 3. **Documento `Requisitos del software`:** se ha revisado el documento de Alpha y publicado un comentario con `@mención` dirigido a `Carlos Vlad` preguntando/aclarando: *«`La duración de la fase 1 en los requisitos`»*.
 4. **Acta `Acuerdo de colaboración`:** se ha activado el **modo sugerencia** en el acta y se ha propuesto la siguiente modificación en el acuerdo nº `3`: *«`Acortar la ventana de tiempo para responder al formulario de seguimiento`»*.
 5. **Formulario de Google Forms:** cada miembro de Beta ha respondido a las 4 preguntas del formulario enviado por Alpha.
+
 ### Evidencias
 
 ![Hoja Costes_y_plazos.xlsx compartida con permiso de editor a Alpha](./img/B5a_compartir_excel.png)
@@ -129,20 +130,18 @@ Compartir `Costes_y_plazos.xlsx` de forma restringida con permiso de editor perm
 ## B6 · Prueba de permisos en ventana de incógnito (1 p)
 
 ### Contexto
-Para verificar el control de acceso sobre `Costes_y_plazos.xlsx` en Microsoft 365, se ejecutó una auditoría en tres fases:
+Para verificar el control de acceso sobre `Costes_y_plazos.xlsx` en Microsoft 365, se ejecutó una auditoría en tres fases utilizando el enlace del excel (https://1drv.ms/x/c/983e0915c8dfc212/IQDzwGN4l51oRpu12RJqfwg5Af3raw2Qz8mdOBy-mFmRm1k):
 1. Apertura del enlace del archivo **restringido** (solo cuentas autorizadas) en una ventana de incógnito del navegador.
-2. Cambio temporal de la configuración del vínculo a **«Cualquier persona que tenga el vínculo»** y repetición del acceso desde la ventana de incógnito.
+2. Cambio temporal de la configuración del vínculo a **«Cualquier persona que tenga el vínculo»** y repetición del acceso desde la ventana de incógnito. Se debe crear un vinculo nuevo de tipo enlace público para poder hacer este paso. 
 3. Reversión inmediata de los permisos a **restringido** (solo personas específicas).
 
 ### Evidencias
 
-> 📸 **[COMPLETAR: Sustituir por tus 3 capturas: `img/B6a_incognito_restringido.png`, `img/B6b_incognito_publico.png` e `img/B6c_permisos_restringidos.png`.]**
-
 ![Acceso denegado o solicitud de inicio de sesión en incógnito estando restringido](./img/B6a_incognito_restringido.png)
 
 ![Acceso abierto sin autenticación en incógnito con cualquiera con el enlace](./img/B6b_incognito_publico.png)
-
-![Confirmación de permisos restaurados a acceso restringido](./img/B6c_permisos_restringidos.png)
+![Borrado de los permisos de enlace público](./img/B6c_permisos_borrados.png)
+![Confirmación de permisos restaurados a acceso restringido](./img/B6d_permisos_restringidos.png)
 
 ### Deducción técnica (riesgo de «cualquiera con el enlace»)
 Al habilitar la opción **«cualquiera con el enlace»**, la seguridad del archivo deja de basarse en la identidad autenticada del usuario y pasa a depender únicamente de que la URL no se filtre. Si el enlace se reenvía por error, queda guardado en un historial compartido o se expone en un chat, cualquier persona ajena a la organización puede consultar información confidencial (como tarifas internas y costes del proyecto) sin iniciar sesión. Si además se otorgó permiso de edición, un tercero anónimo podría alterar o destruir datos sin dejar constancia de autoría real en el historial de versiones.
