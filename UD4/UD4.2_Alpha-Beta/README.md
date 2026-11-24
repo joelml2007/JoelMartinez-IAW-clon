@@ -120,11 +120,11 @@ Para coordinar el trabajo entre ambas parejas y completar las fases de colaborac
 
 ![Cambio propuesto en modo sugerencia en el acta Acuerdo de colaboración](./img/B5d_sugerencia_acta.png)
 
-![Formulario completado por los miembros de Beta](./img/B5f_formulario_seguimiento_1.png)
+![Formulario completado por los miembros de Beta](./img/B5f_formulario_seguimiento_1.jpeg)
 
-![Formulario completado por los miembros de Beta](./img/B5f_formulario_seguimiento_2.png)
+![Formulario completado por los miembros de Beta](./img/B5f_formulario_seguimiento_2.jpeg)
 
-![Notas en keep](./img/B5g_notas_keep.png)
+![Notas en keep](./img/B5g_notas_keep.jpeg)
 
 ### Deducción técnica
 
