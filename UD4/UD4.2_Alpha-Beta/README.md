@@ -31,8 +31,6 @@ Se ha creado el libro `Costes_y_plazos.xlsx` en **Excel de Microsoft 365** utili
    - **Columna `H` (`Aviso`):** `=SI(C2>40; "Revisar"; "OK")`
    - **Fila `8` (`TOTAL`):** `=SUMA(C2:C7)`, `=SUMA(E2:E7)`, `=SUMA(F2:F7)` y `=SUMA(G2:G7)`.
 
-*(Nota: si modificaste las tareas o precios respecto a la propuesta base, actualiza los valores de la tabla siguiente).*
-
 | Tarea | Perfil | Horas | €/hora | Coste | Semanas | % coste | Aviso |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Análisis de arquitectura y BD | Arquitecto Cloud | 20 | 55 € | 1.100 € | 1 | 11,94 % | OK |
