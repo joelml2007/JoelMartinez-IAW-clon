@@ -1,0 +1,105 @@
+# ==========================================================================
+#  UD4 · Nube privada con Nextcloud — IAW 2º ASIR
+#  Un único compose para toda la unidad:
+#    Sesión 1 (UD4.3)  docker compose up -d                    -> db + redis + app
+#    Sesión 3 (UD4.5)  docker compose --profile office up -d     -> + Collabora (ofimática)
+#    Extra (HTTPS)     docker compose --profile https up -d     -> + Caddy (HTTPS)
+#  Las variables ${...} se leen del archivo .env (copia de env.example).
+# ==========================================================================
+name: ud4nube              # fija el prefijo de volúmenes y redes: ud4nube_*
+
+services:
+
+  # --- Base de datos: guarda METADATOS (usuarios, comparticiones, índice de archivos)
+  db:
+    image: mariadb:11.4
+    container_name: nube_db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/mysql           # volumen con nombre: persistencia de la BD
+      - ./backups:/backups          # bind mount: carpeta del anfitrión para los volcados (Extra D)
+    healthcheck:                    # "sano" solo cuando InnoDB acepta conexiones
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [nube]
+
+  # --- Caché en memoria y bloqueo de archivos (file locking)
+  redis:
+    image: redis:7-alpine
+    container_name: nube_redis
+    restart: unless-stopped
+    networks: [nube]
+
+  # --- Nextcloud (Apache + PHP 8.x + aplicación)
+  app:
+    image: nextcloud:${NC_VERSION}
+    container_name: nube_app
+    restart: unless-stopped
+    ports:
+      - "8080:80"                   # anfitrión:contenedor -> http://IP_ANFITRION:8080
+    depends_on:
+      db:
+        condition: service_healthy  # espera al healthcheck de MariaDB
+      redis:
+        condition: service_started
+    environment:
+      MYSQL_HOST: db                # nombre del servicio = nombre DNS en la red interna
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      NEXTCLOUD_ADMIN_USER: ${NC_ADMIN_USER}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NC_ADMIN_PASSWORD}
+      # OJO: solo se aplica en la PRIMERA instalación. Después: occ config:system:set trusted_domains
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost ${HOST_IP}
+      REDIS_HOST: redis
+      PHP_UPLOAD_LIMIT: 1G
+    volumes:
+      - nextcloud:/var/www/html     # código, config/, data/ (los archivos de los usuarios)
+    networks: [nube]
+
+  # --- Sesión 3 · Collabora Online (CODE): edición ofimática en el navegador vía WOPI
+  collabora:
+    image: collabora/code:${CODE_VERSION}
+    container_name: nube_office
+    profiles: ["office"]
+    restart: unless-stopped
+    ports:
+      - "9980:9980"
+    environment:
+      aliasgroup1: http://${HOST_IP}:8080         # servidor Nextcloud autorizado a usar Collabora
+      extra_params: --o:ssl.enable=false          # laboratorio sin TLS (ver Extra E)
+      username: ${CODE_ADMIN_USER}                # consola de administración de Collabora
+      password: ${CODE_ADMIN_PASSWORD}
+    networks: [nube]
+
+  # --- Extra · Proxy inverso con HTTPS (CA interna de Caddy)
+  proxy:
+    image: caddy:2-alpine
+    container_name: nube_proxy
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data                          # aquí guarda Caddy su CA y certificados
+    depends_on: [app]
+    networks: [nube]
+
+networks:
+  nube:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24     # subred fija: la usaremos como trusted_proxies (Extra E)
+
+volumes:
+  db:
+  nextcloud:
+  caddy_data:
