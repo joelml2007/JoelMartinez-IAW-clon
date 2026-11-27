@@ -29,7 +29,13 @@ Los servicios se comunican por la red privada `nube`. La aplicación encuentra M
 
 ### Preparación y arranque
 
-Se preparó el directorio de trabajo con el Compose y el archivo de entorno local, y se consultó la dirección IP del equipo. Las contraseñas y otros valores de configuración se mantienen en `.env`; ese archivo no debe publicarse.
+Se preparó el directorio de trabajo con el Compose y el archivo de entorno local, y se consultó la dirección IP del equipo. Para crear el archivo local a partir de la plantilla:
+
+```bash
+cp archivos/env.example archivos/.env
+```
+
+Antes de arrancar, se deben sustituir en `.env` la IP y todos los valores `CHANGE_ME_BEFORE_USE` por valores propios. `.env` contiene credenciales y no debe publicarse; el directorio incluye un `.gitignore` para excluirlo junto con las copias de seguridad y volcados SQL.
 
 ```bash
 docker compose up -d
@@ -152,10 +158,13 @@ La práctica deja Nextcloud desplegado mediante Docker Compose, con la base de d
 ```text
 UD4/ud4nube/
 ├── README.md
+├── .gitignore
 ├── img/
 └── archivos/
     ├── compose.yaml
-    └── backups/
+    ├── env.example
+    └── .env               # local; no subir al repositorio
+    └── backups/           # local; no subir al repositorio
 ```
 
-El archivo `.env` contiene credenciales locales y no debe subirse al repositorio. Antes de entregar, hay que comprobar que `.env`, volcados SQL y archivos de copia de seguridad estén excluidos del control de versiones.
+La plantilla [`archivos/env.example`](./archivos/env.example) no contiene credenciales reales. Si las credenciales de un `.env` se publicaron anteriormente, deben considerarse comprometidas y cambiarse; añadir el archivo a `.gitignore` no las elimina de los commits históricos.

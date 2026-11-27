@@ -1,0 +1,4 @@
+/archivos/.env
+/archivos/backups/
+*.sql
+*.tar.gz
